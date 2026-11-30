@@ -30,8 +30,9 @@ RUN apt-get update \
 
 COPY payload/linux-${TARGETARCH}/ /opt/jellyfin-cosmic/
 COPY payload/web/ /opt/jellyfin-cosmic/web/
+COPY entrypoint.sh /opt/jellyfin-cosmic/entrypoint.sh
 
-RUN chmod 755 /opt/jellyfin-cosmic/server/jellyfin \
+RUN chmod 755 /opt/jellyfin-cosmic/server/jellyfin /opt/jellyfin-cosmic/entrypoint.sh /opt/jellyfin-cosmic/scripts/actualizar-web.sh \
     && chown -R jellyfin:jellyfin /config /cache /media /opt/jellyfin-cosmic/tools
 
 USER jellyfin
@@ -42,9 +43,4 @@ EXPOSE 8096 8920
 HEALTHCHECK --interval=30s --timeout=10s --start-period=2m --retries=3 \
     CMD curl -fsS http://localhost:8096/health || exit 1
 
-ENTRYPOINT ["/opt/jellyfin-cosmic/server/jellyfin", \
-    "--datadir", "/config", \
-    "--cachedir", "/cache", \
-    "--logdir", "/config/log", \
-    "--webdir", "/opt/jellyfin-cosmic/web", \
-    "--ffmpeg", "/usr/bin/ffmpeg"]
+ENTRYPOINT ["/opt/jellyfin-cosmic/entrypoint.sh"]

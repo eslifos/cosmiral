@@ -8,4 +8,10 @@ if [ -d /run/systemd/system ]; then
     fi
 fi
 
+# dpkg does not own the web that is served (see actualizar-web.sh)
+if [ "$1" = "remove" ]; then
+    rm -f /opt/jellyfin-cosmic/web
+    rm -rf /opt/jellyfin-cosmic/web-versions
+fi
+
 exit 0

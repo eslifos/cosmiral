@@ -15,13 +15,15 @@ trap 'rm -rf "$root"' EXIT
 
 install -d "$root/DEBIAN" "$root/opt/jellyfin-cosmic" "$root/lib/systemd/system" "$root/usr/share/doc/jellyfin-cosmic"
 cp -a "$payload/." "$root/opt/jellyfin-cosmic/"
-mkdir -p "$root/opt/jellyfin-cosmic/web"
-cp -a "$web/." "$root/opt/jellyfin-cosmic/web/"
+# The package only brings the web: postinst switches what is served (/opt/jellyfin-cosmic/web) with actualizar-web.sh
+mkdir -p "$root/opt/jellyfin-cosmic/web-dist" "$root/opt/jellyfin-cosmic/scripts"
+cp -a "$web/." "$root/opt/jellyfin-cosmic/web-dist/"
+install -m 755 "$here/../scripts/actualizar-web.sh" "$root/opt/jellyfin-cosmic/scripts/actualizar-web.sh"
 chmod 755 "$root/opt/jellyfin-cosmic/server/jellyfin"
 install -m 644 "$here/jellyfin-cosmic.service" "$root/lib/systemd/system/jellyfin-cosmic.service"
 install -m 644 "$here/../LICENSE" "$root/usr/share/doc/jellyfin-cosmic/copyright"
 install -m 644 "$here/../NOTICE.md" "$root/usr/share/doc/jellyfin-cosmic/NOTICE.md"
-for script in postinst prerm postrm; do
+for script in preinst postinst prerm postrm; do
     install -m 755 "$here/$script" "$root/DEBIAN/$script"
 done
 

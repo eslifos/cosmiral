@@ -31,12 +31,13 @@ english.OpenCosmic=Open Jellyfin Cosmic
 
 [InstallDelete]
 Type: filesandordirs; Name: "{app}\server"
-Type: filesandordirs; Name: "{app}\web"
+; {app}\web is not deleted: it is the version being served and its hashed files are kept (scripts\actualizar-web.ps1)
+Type: filesandordirs; Name: "{app}\web-dist"
 Type: filesandordirs; Name: "{app}\ffmpeg"
 
 [Files]
 Source: "payload\server\*"; DestDir: "{app}\server"; Flags: ignoreversion recursesubdirs createallsubdirs
-Source: "payload\web\*"; DestDir: "{app}\web"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "payload\web\*"; DestDir: "{app}\web-dist"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "payload\ffmpeg\*"; DestDir: "{app}\ffmpeg"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "payload\tools\*"; DestDir: "{app}\tools"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "payload\scripts\*"; DestDir: "{app}\scripts"; Flags: ignoreversion recursesubdirs createallsubdirs
@@ -49,6 +50,8 @@ Source: "..\NOTICE.md"; DestDir: "{app}"; Flags: ignoreversion
 Name: "{autoprograms}\Jellyfin Cosmic"; Filename: "http://localhost:8096"
 
 [Run]
+; Switches {app}\web to the new version without breaking pages that are already open (informe 2026-11-30, X1)
+Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\scripts\actualizar-web.ps1"" -Nueva ""{app}\web-dist"" -Versiones ""{app}\web-versions"" -Enlace ""{app}\web"""; Flags: runhidden waituntilterminated
 Filename: "{app}\JellyfinCosmicService.exe"; Parameters: "install"; Flags: runhidden waituntilterminated
 Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall add rule name=""Jellyfin Cosmic"" dir=in action=allow program=""{app}\server\jellyfin.exe"" enable=yes profile=private,domain"; Flags: runhidden waituntilterminated
 Filename: "{app}\JellyfinCosmicService.exe"; Parameters: "start"; Flags: runhidden waituntilterminated
@@ -58,6 +61,8 @@ Filename: "http://localhost:8096"; Description: "{cm:OpenCosmic}"; Flags: postin
 Filename: "{app}\JellyfinCosmicService.exe"; Parameters: "stop"; Flags: runhidden waituntilterminated; RunOnceId: "StopService"
 Filename: "{app}\JellyfinCosmicService.exe"; Parameters: "uninstall"; Flags: runhidden waituntilterminated; RunOnceId: "RemoveService"
 Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall delete rule name=""Jellyfin Cosmic"""; Flags: runhidden waituntilterminated; RunOnceId: "RemoveFirewall"
+; The uninstaller only deletes what it installed. {app}\web is a junction: rmdir without /s removes only the junction
+Filename: "{cmd}"; Parameters: "/c rmdir ""{app}\web"" & rmdir /s /q ""{app}\web-versions"""; Flags: runhidden waituntilterminated; RunOnceId: "RemoveWeb"
 
 [Code]
 function PrepareToInstall(var NeedsRestart: Boolean): String;

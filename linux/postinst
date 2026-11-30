@@ -14,6 +14,8 @@ if [ "$1" = "configure" ]; then
     install -d -o jellyfin-cosmic -g jellyfin-cosmic -m 750 /var/lib/jellyfin-cosmic /var/cache/jellyfin-cosmic /var/log/jellyfin-cosmic
     # yt-dlp updates itself: YouTube changes often
     chown -R jellyfin-cosmic:jellyfin-cosmic /opt/jellyfin-cosmic/tools
+    # The web is served from a link to its own folder, keeping the hashed files of the previous version
+    /opt/jellyfin-cosmic/scripts/actualizar-web.sh /opt/jellyfin-cosmic/web-dist /opt/jellyfin-cosmic/web-versions /opt/jellyfin-cosmic/web
 
     if [ -d /run/systemd/system ]; then
         systemctl daemon-reload
