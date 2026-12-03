@@ -35,6 +35,7 @@ jobs:
       image: ${{ steps.info.outputs.image }}
       server_sha: ${{ steps.info.outputs.server_sha }}
       web_sha: ${{ steps.info.outputs.web_sha }}
+      app_sha: ${{ steps.info.outputs.app_sha }}
     steps:
       - id: info
         env:
@@ -59,13 +60,16 @@ jobs:
           # The same exact source for every package, and written in the release notes
           server_sha=$(git ls-remote "https://github.com/$OWNER/jellyfin.git" "refs/heads/$SERVER_BRANCH" | cut -f1)
           web_sha=$(git ls-remote "https://github.com/$OWNER/jellyfin-web.git" "refs/heads/$WEB_BRANCH" | cut -f1)
-          [ -n "$server_sha" ] && [ -n "$web_sha" ]
+          # The Android app is signed and attached by hand (its key never leaves the build machine), from this commit
+          app_sha=$(git ls-remote "https://github.com/$OWNER/jellyfin-cosmic-tv.git" refs/heads/main | cut -f1)
+          [ -n "$server_sha" ] && [ -n "$web_sha" ] && [ -n "$app_sha" ]
           {
             echo "version=$version"
             echo "publish=$publish"
             echo "image=ghcr.io/$(printf '%s' "$OWNER" | tr '[:upper:]' '[:lower:]')/jellyfin-cosmic"
             echo "server_sha=$server_sha"
             echo "web_sha=$web_sha"
+            echo "app_sha=$app_sha"
           } >> "$GITHUB_OUTPUT"
 
   web:
@@ -291,6 +295,7 @@ jobs:
           OWNER: ${{ github.repository_owner }}
           SERVER_SHA: ${{ needs.prepare.outputs.server_sha }}
           WEB_SHA: ${{ needs.prepare.outputs.web_sha }}
+          APP_SHA: ${{ needs.prepare.outputs.app_sha }}
         run: |
           (cd dist && sha256sum * > SHA256SUMS)
           cat > notes.md <<EOF
@@ -298,9 +303,12 @@ jobs:
 
           **Docker:** \`docker pull $IMAGE:$VERSION\`
 
+          **Android (celular y TV):** \`jellyfin-cosmic-$VERSION-android.apk\`
+
           **Código fuente de esta versión (GPL):**
           - Servidor: https://github.com/$OWNER/jellyfin/tree/$SERVER_SHA
           - Web: https://github.com/$OWNER/jellyfin-web/tree/$WEB_SHA
+          - App de Android: https://github.com/$OWNER/jellyfin-cosmic-tv/tree/$APP_SHA
           EOF
           sed -i 's/^          //' notes.md
           gh release create "v$VERSION" dist/* --title "Jellyfin Cosmic $VERSION" --notes-file notes.md --target "$GITHUB_SHA"

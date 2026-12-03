@@ -43,6 +43,10 @@ cd jellyfin-cosmic-VERSION-linux-amd64
 
 Descarga `jellyfin-cosmic-VERSION-windows-x64-setup.exe` desde [Versiones](https://github.com/eslifos/jellyfin-cosmic/releases) y ábrelo. Queda como servicio de Windows y arranca con el equipo. Al desinstalar se conservan tus datos en `C:\ProgramData\JellyfinCosmic`.
 
+## Android: celular, tableta y TV
+
+Descarga `jellyfin-cosmic-VERSION-android.apk` desde [Versiones](https://github.com/eslifos/jellyfin-cosmic/releases) e instálalo; es la misma app para el celular y para Android TV. Al abrirla, escribe la dirección de tu servidor. Su código está en [jellyfin-cosmic-tv](https://github.com/eslifos/jellyfin-cosmic-tv).
+
 ## iPhone y iPad
 
 iOS no puede ejecutar el servidor. Conéctate a él con la app de Jellyfin o abre su dirección en Safari y usa **Compartir → Agregar a inicio**.
