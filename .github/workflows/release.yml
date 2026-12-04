@@ -62,7 +62,7 @@ jobs:
           server_sha=$(git ls-remote "https://github.com/$OWNER/jellyfin.git" "refs/heads/$SERVER_BRANCH" | cut -f1)
           web_sha=$(git ls-remote "https://github.com/$OWNER/jellyfin-web.git" "refs/heads/$WEB_BRANCH" | cut -f1)
           # The Android app is signed and attached by hand (its key never leaves the build machine), from this commit
-          app_sha=$(git ls-remote "https://github.com/$OWNER/jellyfin-cosmic-tv.git" refs/heads/main | cut -f1)
+          app_sha=$(git ls-remote "https://github.com/$OWNER/cosmiral-app.git" refs/heads/main | cut -f1)
           [ -n "$server_sha" ] && [ -n "$web_sha" ] && [ -n "$app_sha" ]
           owner=$(printf '%s' "$OWNER" | tr '[:upper:]' '[:lower:]')
           {
@@ -317,7 +317,7 @@ jobs:
           **Código fuente de esta versión (GPL):**
           - Servidor: https://github.com/$OWNER/jellyfin/tree/$SERVER_SHA
           - Web: https://github.com/$OWNER/jellyfin-web/tree/$WEB_SHA
-          - App de Android: https://github.com/$OWNER/jellyfin-cosmic-tv/tree/$APP_SHA
+          - App de Android: https://github.com/$OWNER/cosmiral-app/tree/$APP_SHA
           EOF
           sed -i 's/^          //' notes.md
           gh release create "v$VERSION" dist/* --title "Cosmiral $VERSION" --notes-file notes.md --target "$GITHUB_SHA"

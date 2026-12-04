@@ -25,7 +25,7 @@ También puedes usar [docker-compose.yml](docker/docker-compose.yml). Funciona e
 
 ## Ubuntu y Debian
 
-Descarga el `.deb` de tu equipo desde [Versiones](https://github.com/eslifos/jellyfin-cosmic/releases) e instálalo:
+Descarga el `.deb` de tu equipo desde [Versiones](https://github.com/eslifos/cosmiral/releases) e instálalo:
 
 ```sh
 sudo apt install ./cosmiral_VERSION_amd64.deb
@@ -47,13 +47,13 @@ cd cosmiral-VERSION-linux-amd64
 
 ## Windows
 
-Descarga `cosmiral-VERSION-windows-x64-setup.exe` desde [Versiones](https://github.com/eslifos/jellyfin-cosmic/releases) y ábrelo. Queda como servicio de Windows y arranca con el equipo. Al desinstalar se conservan tus datos en `C:\ProgramData\Cosmiral`.
+Descarga `cosmiral-VERSION-windows-x64-setup.exe` desde [Versiones](https://github.com/eslifos/cosmiral/releases) y ábrelo. Queda como servicio de Windows y arranca con el equipo. Al desinstalar se conservan tus datos en `C:\ProgramData\Cosmiral`.
 
 Si tenías Jellyfin Cosmic, el instalador lo reemplaza y mueve tus datos de `C:\ProgramData\JellyfinCosmic` a `C:\ProgramData\Cosmiral`.
 
 ## Android: celular, tableta y TV
 
-Descarga `cosmiral-VERSION-android.apk` desde [Versiones](https://github.com/eslifos/jellyfin-cosmic/releases) e instálalo; es la misma app para el celular y para Android TV. Al abrirla, escribe la dirección de tu servidor. Su código está en [jellyfin-cosmic-tv](https://github.com/eslifos/jellyfin-cosmic-tv).
+Descarga `cosmiral-VERSION-android.apk` desde [Versiones](https://github.com/eslifos/cosmiral/releases) e instálalo; es la misma app para el celular y para Android TV. Al abrirla, escribe la dirección de tu servidor. Su código está en [cosmiral-app](https://github.com/eslifos/cosmiral-app).
 
 La app Cosmiral es nueva (`com.cosmiral.app`): no reemplaza a la de Jellyfin Cosmic (`org.jellyfin.cosmic`). Instálala, inicia sesión y luego desinstala la anterior.
 

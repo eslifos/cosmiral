@@ -6,7 +6,7 @@ Se distribuye bajo la licencia **GNU GPL versión 2** (ver `LICENSE`). El códig
 
 - Servidor: <https://github.com/eslifos/jellyfin>
 - Web: <https://github.com/eslifos/jellyfin-web>
-- App de Android: <https://github.com/eslifos/jellyfin-cosmic-tv>
+- App de Android: <https://github.com/eslifos/cosmiral-app>
 
 Los paquetes incluyen estos programas de terceros, cada uno con su propia licencia:
 

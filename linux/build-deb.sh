@@ -41,7 +41,7 @@ Replaces: jellyfin-cosmic
 Provides: jellyfin-cosmic
 Section: video
 Priority: optional
-Homepage: https://github.com/eslifos/jellyfin-cosmic
+Homepage: https://github.com/eslifos/cosmiral
 Description: Servidor multimedia basado en Jellyfin
  Cosmiral es una versión modificada de Jellyfin, no afiliada al proyecto
  oficial. Reemplaza al paquete jellyfin-cosmic (su nombre anterior) y conserva

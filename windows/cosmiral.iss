@@ -8,7 +8,7 @@ AppId={{7E3F6C54-9A1B-4D2E-8C37-2B5A91D0C4E6}
 AppName=Cosmiral
 AppVersion={#AppVersion}
 AppPublisher=Cosmiral
-AppPublisherURL=https://github.com/eslifos/jellyfin-cosmic
+AppPublisherURL=https://github.com/eslifos/cosmiral
 AppSupportURL=mailto:soportecosmiral@cosmiral.com
 DefaultDirName={autopf}\Cosmiral
 ; Installs coming from Jellyfin Cosmic move to the new folder (the old one is removed in PrepareToInstall)
