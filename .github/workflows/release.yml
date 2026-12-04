@@ -59,8 +59,8 @@ jobs:
             exit 1
           fi
           # The same exact source for every package, and written in the release notes
-          server_sha=$(git ls-remote "https://github.com/$OWNER/jellyfin.git" "refs/heads/$SERVER_BRANCH" | cut -f1)
-          web_sha=$(git ls-remote "https://github.com/$OWNER/jellyfin-web.git" "refs/heads/$WEB_BRANCH" | cut -f1)
+          server_sha=$(git ls-remote "https://github.com/$OWNER/cosmiral-server.git" "refs/heads/$SERVER_BRANCH" | cut -f1)
+          web_sha=$(git ls-remote "https://github.com/$OWNER/cosmiral-web.git" "refs/heads/$WEB_BRANCH" | cut -f1)
           # The Android app is signed and attached by hand (its key never leaves the build machine), from this commit
           app_sha=$(git ls-remote "https://github.com/$OWNER/cosmiral-app.git" refs/heads/main | cut -f1)
           [ -n "$server_sha" ] && [ -n "$web_sha" ] && [ -n "$app_sha" ]
@@ -82,7 +82,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          repository: ${{ github.repository_owner }}/jellyfin-web
+          repository: ${{ github.repository_owner }}/cosmiral-web
           ref: ${{ needs.prepare.outputs.web_sha }}
       - uses: actions/setup-node@v4
         with:
@@ -113,7 +113,7 @@ jobs:
           path: packaging
       - uses: actions/checkout@v4
         with:
-          repository: ${{ github.repository_owner }}/jellyfin
+          repository: ${{ github.repository_owner }}/cosmiral-server
           ref: ${{ needs.prepare.outputs.server_sha }}
           path: source
       - uses: actions/setup-dotnet@v4
@@ -315,8 +315,8 @@ jobs:
           **Si ya tenías Jellyfin Cosmic:** el paquete de Linux y el instalador de Windows lo reemplazan y conservan tus datos.
 
           **Código fuente de esta versión (GPL):**
-          - Servidor: https://github.com/$OWNER/jellyfin/tree/$SERVER_SHA
-          - Web: https://github.com/$OWNER/jellyfin-web/tree/$WEB_SHA
+          - Servidor: https://github.com/$OWNER/cosmiral-server/tree/$SERVER_SHA
+          - Web: https://github.com/$OWNER/cosmiral-web/tree/$WEB_SHA
           - App de Android: https://github.com/$OWNER/cosmiral-app/tree/$APP_SHA
           EOF
           sed -i 's/^          //' notes.md

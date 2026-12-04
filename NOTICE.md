@@ -4,8 +4,8 @@ Cosmiral (antes Jellyfin Cosmic) es una **versión modificada de [Jellyfin](http
 
 Se distribuye bajo la licencia **GNU GPL versión 2** (ver `LICENSE`). El código fuente exacto de cada versión está enlazado en su página de publicación:
 
-- Servidor: <https://github.com/eslifos/jellyfin>
-- Web: <https://github.com/eslifos/jellyfin-web>
+- Servidor: <https://github.com/eslifos/cosmiral-server>
+- Web: <https://github.com/eslifos/cosmiral-web>
 - App de Android: <https://github.com/eslifos/cosmiral-app>
 
 Los paquetes incluyen estos programas de terceros, cada uno con su propia licencia:
