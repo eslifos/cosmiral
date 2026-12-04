@@ -70,6 +70,10 @@ git push origin v12.4.0-1
 
 GitHub compila, prueba y publica la imagen de Docker y los paquetes.
 
+## Privacidad
+
+La app no recopila datos para nosotros: habla con tu servidor. Consulta la [política de privacidad](PRIVACIDAD.md).
+
 ## Licencia
 
 GPL-2.0. Consulta [LICENSE](LICENSE) y [NOTICE.md](NOTICE.md).
