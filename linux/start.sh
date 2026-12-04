@@ -1,5 +1,5 @@
 #!/bin/sh
-# Starts Jellyfin Cosmic from this folder, with its data in ./data
+# Starts Cosmiral from this folder, with its data in ./data
 here="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 export PATH="$here/tools:$PATH"
 export MALLOC_TRIM_THRESHOLD_=131072 MALLOC_ARENA_MAX=2 DOTNET_GCConserveMemory=5

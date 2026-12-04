@@ -1,16 +1,18 @@
 services:
-  jellyfin-cosmic:
-    image: ghcr.io/eslifos/jellyfin-cosmic:latest
-    container_name: jellyfin-cosmic
+  cosmiral:
+    image: ghcr.io/eslifos/cosmiral:latest
+    container_name: cosmiral
     restart: unless-stopped
     ports:
       - "8096:8096"
     volumes:
-      - jellyfin-cosmic-config:/config
-      - jellyfin-cosmic-cache:/cache
+      # Si venías de Jellyfin Cosmic, deja aquí los nombres que ya usabas (jellyfin-cosmic-config y
+      # jellyfin-cosmic-cache) para conservar tus datos
+      - cosmiral-config:/config
+      - cosmiral-cache:/cache
       # Cambia la parte izquierda por la carpeta donde están tus películas y series
       - /ruta/a/tus/medios:/media:ro
 
 volumes:
-  jellyfin-cosmic-config:
-  jellyfin-cosmic-cache:
+  cosmiral-config:
+  cosmiral-cache:

@@ -2,16 +2,16 @@
 set -e
 
 if [ -d /run/systemd/system ]; then
-    systemctl stop jellyfin-cosmic.service || true
+    systemctl stop cosmiral.service || true
     if [ "$1" = "remove" ]; then
-        systemctl disable jellyfin-cosmic.service >/dev/null || true
+        systemctl disable cosmiral.service >/dev/null || true
     fi
 fi
 
 # dpkg does not own the web that is served (see actualizar-web.sh)
 if [ "$1" = "remove" ]; then
-    rm -f /opt/jellyfin-cosmic/web
-    rm -rf /opt/jellyfin-cosmic/web-versions
+    rm -f /opt/cosmiral/web
+    rm -rf /opt/cosmiral/web-versions
 fi
 
 exit 0

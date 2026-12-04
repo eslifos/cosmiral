@@ -13,37 +13,40 @@ here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 root=$(mktemp -d)
 trap 'rm -rf "$root"' EXIT
 
-install -d "$root/DEBIAN" "$root/opt/jellyfin-cosmic" "$root/lib/systemd/system" "$root/usr/share/doc/jellyfin-cosmic"
-cp -a "$payload/." "$root/opt/jellyfin-cosmic/"
-# The package only brings the web: postinst switches what is served (/opt/jellyfin-cosmic/web) with actualizar-web.sh
-mkdir -p "$root/opt/jellyfin-cosmic/web-dist" "$root/opt/jellyfin-cosmic/scripts"
-cp -a "$web/." "$root/opt/jellyfin-cosmic/web-dist/"
-install -m 755 "$here/../scripts/actualizar-web.sh" "$root/opt/jellyfin-cosmic/scripts/actualizar-web.sh"
-chmod 755 "$root/opt/jellyfin-cosmic/server/jellyfin"
-install -m 644 "$here/jellyfin-cosmic.service" "$root/lib/systemd/system/jellyfin-cosmic.service"
-install -m 644 "$here/../LICENSE" "$root/usr/share/doc/jellyfin-cosmic/copyright"
-install -m 644 "$here/../NOTICE.md" "$root/usr/share/doc/jellyfin-cosmic/NOTICE.md"
+install -d "$root/DEBIAN" "$root/opt/cosmiral" "$root/lib/systemd/system" "$root/usr/share/doc/cosmiral"
+cp -a "$payload/." "$root/opt/cosmiral/"
+# The package only brings the web: postinst switches what is served (/opt/cosmiral/web) with actualizar-web.sh
+mkdir -p "$root/opt/cosmiral/web-dist" "$root/opt/cosmiral/scripts"
+cp -a "$web/." "$root/opt/cosmiral/web-dist/"
+install -m 755 "$here/../scripts/actualizar-web.sh" "$root/opt/cosmiral/scripts/actualizar-web.sh"
+chmod 755 "$root/opt/cosmiral/server/jellyfin"
+install -m 644 "$here/cosmiral.service" "$root/lib/systemd/system/cosmiral.service"
+install -m 644 "$here/../LICENSE" "$root/usr/share/doc/cosmiral/copyright"
+install -m 644 "$here/../NOTICE.md" "$root/usr/share/doc/cosmiral/NOTICE.md"
 for script in preinst postinst prerm postrm; do
     install -m 755 "$here/$script" "$root/DEBIAN/$script"
 done
 
 size=$(du -sk "$root" | cut -f1)
 cat > "$root/DEBIAN/control" <<EOF
-Package: jellyfin-cosmic
+Package: cosmiral
 Version: $version
 Architecture: $arch
-Maintainer: Jellyfin Cosmic <noreply@users.noreply.github.com>
+Maintainer: Cosmiral <soportecosmiral@cosmiral.com>
 Installed-Size: $size
 Depends: adduser, ca-certificates, ffmpeg, libfontconfig1, libfreetype6, libssl3 | libssl3t64, libicu78 | libicu76 | libicu74 | libicu72 | libicu70
 Recommends: mkvtoolnix, fonts-dejavu-core
-Conflicts: jellyfin, jellyfin-server
+Conflicts: jellyfin, jellyfin-server, jellyfin-cosmic
+Replaces: jellyfin-cosmic
+Provides: jellyfin-cosmic
 Section: video
 Priority: optional
 Homepage: https://github.com/eslifos/jellyfin-cosmic
 Description: Servidor multimedia basado en Jellyfin
- Jellyfin Cosmic es una versión modificada de Jellyfin, no afiliada al
- proyecto oficial.
+ Cosmiral es una versión modificada de Jellyfin, no afiliada al proyecto
+ oficial. Reemplaza al paquete jellyfin-cosmic (su nombre anterior) y conserva
+ sus datos.
 EOF
 
 mkdir -p "$out"
-dpkg-deb --root-owner-group -Zxz --build "$root" "$out/jellyfin-cosmic_${version}_${arch}.deb"
+dpkg-deb --root-owner-group -Zxz --build "$root" "$out/cosmiral_${version}_${arch}.deb"

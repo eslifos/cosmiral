@@ -1,11 +1,12 @@
 # Aviso
 
-Jellyfin Cosmic es una **versión modificada de [Jellyfin](https://jellyfin.org)**. No está afiliada, patrocinada ni respaldada por el proyecto Jellyfin. Los problemas de esta versión deben reportarse aquí y no al proyecto oficial.
+Cosmiral (antes Jellyfin Cosmic) es una **versión modificada de [Jellyfin](https://jellyfin.org)**. No está afiliada, patrocinada ni respaldada por el proyecto Jellyfin. Los problemas de esta versión deben reportarse aquí y no al proyecto oficial.
 
 Se distribuye bajo la licencia **GNU GPL versión 2** (ver `LICENSE`). El código fuente exacto de cada versión está enlazado en su página de publicación:
 
 - Servidor: <https://github.com/eslifos/jellyfin>
 - Web: <https://github.com/eslifos/jellyfin-web>
+- App de Android: <https://github.com/eslifos/jellyfin-cosmic-tv>
 
 Los paquetes incluyen estos programas de terceros, cada uno con su propia licencia:
 

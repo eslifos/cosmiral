@@ -1,14 +1,14 @@
 #!/bin/sh
 set -e
 
-# Packages before the switch to web-versions installed the web straight into /opt/jellyfin-cosmic/web, and dpkg
+# Packages before the switch to web-versions installed the web straight into /opt/cosmiral/web, and dpkg
 # deletes those files while it upgrades. Hard links keep the old version so pages that are open keep loading
 # their screens (informe 2026-11-30, X1); postinst hands them to actualizar-web.sh
-web=/opt/jellyfin-cosmic/web
+web=/opt/cosmiral/web
 if [ "$1" = "upgrade" ] && [ -d "$web" ] && [ ! -L "$web" ]; then
-    rm -rf /opt/jellyfin-cosmic/web-versions/anterior
-    mkdir -p /opt/jellyfin-cosmic/web-versions
-    cp -al "$web" /opt/jellyfin-cosmic/web-versions/anterior
+    rm -rf /opt/cosmiral/web-versions/anterior
+    mkdir -p /opt/cosmiral/web-versions
+    cp -al "$web" /opt/cosmiral/web-versions/anterior
 fi
 
 exit 0

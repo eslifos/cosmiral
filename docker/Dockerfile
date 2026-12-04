@@ -6,8 +6,8 @@ ARG TARGETARCH
 ENV JELLYFIN_DATA_DIR=/config \
     JELLYFIN_CACHE_DIR=/cache \
     JELLYFIN_LOG_DIR=/config/log \
-    JELLYFIN_WEB_DIR=/opt/jellyfin-cosmic/web \
-    PATH=/opt/jellyfin-cosmic/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+    JELLYFIN_WEB_DIR=/opt/cosmiral/web \
+    PATH=/opt/cosmiral/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
     MALLOC_TRIM_THRESHOLD_=131072 \
     MALLOC_ARENA_MAX=2 \
     DOTNET_GCConserveMemory=5 \
@@ -24,18 +24,18 @@ RUN apt-get update \
         libfreetype6 \
         mkvtoolnix \
     && rm -rf /var/lib/apt/lists/* \
-    && usermod -l jellyfin -d /config -s /usr/sbin/nologin -G video ubuntu \
-    && groupmod -n jellyfin ubuntu \
+    && usermod -l cosmiral -d /config -s /usr/sbin/nologin -G video ubuntu \
+    && groupmod -n cosmiral ubuntu \
     && mkdir -p /config /cache /media
 
-COPY payload/linux-${TARGETARCH}/ /opt/jellyfin-cosmic/
-COPY payload/web/ /opt/jellyfin-cosmic/web/
-COPY entrypoint.sh /opt/jellyfin-cosmic/entrypoint.sh
+COPY payload/linux-${TARGETARCH}/ /opt/cosmiral/
+COPY payload/web/ /opt/cosmiral/web/
+COPY entrypoint.sh /opt/cosmiral/entrypoint.sh
 
-RUN chmod 755 /opt/jellyfin-cosmic/server/jellyfin /opt/jellyfin-cosmic/entrypoint.sh /opt/jellyfin-cosmic/scripts/actualizar-web.sh \
-    && chown -R jellyfin:jellyfin /config /cache /media /opt/jellyfin-cosmic/tools
+RUN chmod 755 /opt/cosmiral/server/jellyfin /opt/cosmiral/entrypoint.sh /opt/cosmiral/scripts/actualizar-web.sh \
+    && chown -R cosmiral:cosmiral /config /cache /media /opt/cosmiral/tools
 
-USER jellyfin
+USER cosmiral
 
 VOLUME ["/config", "/cache"]
 EXPOSE 8096 8920
@@ -43,4 +43,4 @@ EXPOSE 8096 8920
 HEALTHCHECK --interval=30s --timeout=10s --start-period=2m --retries=3 \
     CMD curl -fsS http://localhost:8096/health || exit 1
 
-ENTRYPOINT ["/opt/jellyfin-cosmic/entrypoint.sh"]
+ENTRYPOINT ["/opt/cosmiral/entrypoint.sh"]

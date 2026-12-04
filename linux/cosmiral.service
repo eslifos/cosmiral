@@ -1,0 +1,23 @@
+[Unit]
+Description=Cosmiral
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=cosmiral
+Group=cosmiral
+Environment=PATH=/opt/cosmiral/tools:/usr/local/bin:/usr/bin:/bin
+Environment=LANG=C.UTF-8
+Environment=MALLOC_TRIM_THRESHOLD_=131072
+Environment=MALLOC_ARENA_MAX=2
+Environment=DOTNET_GCConserveMemory=5
+ExecStart=/opt/cosmiral/server/jellyfin --datadir /var/lib/cosmiral --cachedir /var/cache/cosmiral --logdir /var/log/cosmiral --webdir /opt/cosmiral/web --ffmpeg /usr/bin/ffmpeg
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+SuccessExitStatus=0 143
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

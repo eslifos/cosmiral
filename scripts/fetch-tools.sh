@@ -48,5 +48,5 @@ if [ "$target" = windows-x64 ]; then
     mkdir -p "$out/winsw"
     get "https://github.com/winsw/winsw/releases/download/$WINSW_VERSION/WinSW-x64.exe" "$work/winsw.exe"
     check "$WINSW_SHA256" "$work/winsw.exe"
-    install -m 755 "$work/winsw.exe" "$out/winsw/JellyfinCosmicService.exe"
+    install -m 755 "$work/winsw.exe" "$out/winsw/CosmiralService.exe"
 fi

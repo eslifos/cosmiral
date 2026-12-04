@@ -1,4 +1,4 @@
-name: Publicar Jellyfin Cosmic
+name: Publicar Cosmiral
 
 on:
   push:
@@ -33,6 +33,7 @@ jobs:
       version: ${{ steps.info.outputs.version }}
       publish: ${{ steps.info.outputs.publish }}
       image: ${{ steps.info.outputs.image }}
+      legacy_image: ${{ steps.info.outputs.legacy_image }}
       server_sha: ${{ steps.info.outputs.server_sha }}
       web_sha: ${{ steps.info.outputs.web_sha }}
       app_sha: ${{ steps.info.outputs.app_sha }}
@@ -63,10 +64,13 @@ jobs:
           # The Android app is signed and attached by hand (its key never leaves the build machine), from this commit
           app_sha=$(git ls-remote "https://github.com/$OWNER/jellyfin-cosmic-tv.git" refs/heads/main | cut -f1)
           [ -n "$server_sha" ] && [ -n "$web_sha" ] && [ -n "$app_sha" ]
+          owner=$(printf '%s' "$OWNER" | tr '[:upper:]' '[:lower:]')
           {
             echo "version=$version"
             echo "publish=$publish"
-            echo "image=ghcr.io/$(printf '%s' "$OWNER" | tr '[:upper:]' '[:lower:]')/jellyfin-cosmic"
+            echo "image=ghcr.io/$owner/cosmiral"
+            # The name before Cosmiral, still published so existing installs keep updating
+            echo "legacy_image=ghcr.io/$owner/jellyfin-cosmic"
             echo "server_sha=$server_sha"
             echo "web_sha=$web_sha"
             echo "app_sha=$app_sha"
@@ -173,9 +177,9 @@ jobs:
           context: docker
           platforms: linux/amd64
           load: true
-          tags: jellyfin-cosmic:test
+          tags: cosmiral:test
       - name: Probar que arranca
-        run: bash scripts/smoke-docker.sh jellyfin-cosmic:test
+        run: bash scripts/smoke-docker.sh cosmiral:test
       - uses: docker/login-action@v3
         if: needs.prepare.outputs.publish == 'true'
         with:
@@ -192,8 +196,10 @@ jobs:
           tags: |
             ${{ needs.prepare.outputs.image }}:${{ needs.prepare.outputs.version }}
             ${{ needs.prepare.outputs.image }}:latest
+            ${{ needs.prepare.outputs.legacy_image }}:${{ needs.prepare.outputs.version }}
+            ${{ needs.prepare.outputs.legacy_image }}:latest
           labels: |
-            org.opencontainers.image.title=Jellyfin Cosmic
+            org.opencontainers.image.title=Cosmiral
             org.opencontainers.image.description=Versión modificada de Jellyfin, no afiliada al proyecto oficial
             org.opencontainers.image.licenses=GPL-2.0-or-later
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
@@ -220,7 +226,7 @@ jobs:
           tar -xzf "artifacts/payload-linux-$ARCH.tar.gz" -C payload
           tar -xzf artifacts/web.tar.gz -C web
           bash linux/build-deb.sh "$VERSION" "$ARCH" payload web dist
-          name="jellyfin-cosmic-$VERSION-linux-$ARCH"
+          name="cosmiral-$VERSION-linux-$ARCH"
           mkdir -p "portable/$name"
           cp -a payload/. "portable/$name/"
           cp -a web "portable/$name/web"
@@ -249,7 +255,7 @@ jobs:
           mkdir -p windows/payload/web dist
           tar -xzf artifacts/payload-windows-x64.tar.gz -C windows/payload
           tar -xzf artifacts/web.tar.gz -C windows/payload/web
-          cp windows/JellyfinCosmicService.xml windows/payload/winsw/
+          cp windows/CosmiralService.xml windows/payload/winsw/
       - name: Instalar Inno Setup
         shell: pwsh
         run: |
@@ -263,7 +269,7 @@ jobs:
         env:
           VERSION: ${{ needs.prepare.outputs.version }}
         run: |
-          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$env:VERSION" windows\jellyfin-cosmic.iss
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$env:VERSION" windows\cosmiral.iss
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Probar instalación
         shell: pwsh
@@ -292,6 +298,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
           VERSION: ${{ needs.prepare.outputs.version }}
           IMAGE: ${{ needs.prepare.outputs.image }}
+          LEGACY_IMAGE: ${{ needs.prepare.outputs.legacy_image }}
           OWNER: ${{ github.repository_owner }}
           SERVER_SHA: ${{ needs.prepare.outputs.server_sha }}
           WEB_SHA: ${{ needs.prepare.outputs.web_sha }}
@@ -299,11 +306,13 @@ jobs:
         run: |
           (cd dist && sha256sum * > SHA256SUMS)
           cat > notes.md <<EOF
-          Versión modificada de Jellyfin, no afiliada al proyecto oficial.
+          Cosmiral (antes Jellyfin Cosmic) es una versión modificada de Jellyfin, no afiliada al proyecto oficial.
 
-          **Docker:** \`docker pull $IMAGE:$VERSION\`
+          **Docker:** \`docker pull $IMAGE:$VERSION\` (la imagen anterior, \`$LEGACY_IMAGE\`, recibe las mismas versiones)
 
-          **Android (celular y TV):** \`jellyfin-cosmic-$VERSION-android.apk\`
+          **Android (celular y TV):** \`cosmiral-$VERSION-android.apk\`
+
+          **Si ya tenías Jellyfin Cosmic:** el paquete de Linux y el instalador de Windows lo reemplazan y conservan tus datos.
 
           **Código fuente de esta versión (GPL):**
           - Servidor: https://github.com/$OWNER/jellyfin/tree/$SERVER_SHA
@@ -311,4 +320,4 @@ jobs:
           - App de Android: https://github.com/$OWNER/jellyfin-cosmic-tv/tree/$APP_SHA
           EOF
           sed -i 's/^          //' notes.md
-          gh release create "v$VERSION" dist/* --title "Jellyfin Cosmic $VERSION" --notes-file notes.md --target "$GITHUB_SHA"
+          gh release create "v$VERSION" dist/* --title "Cosmiral $VERSION" --notes-file notes.md --target "$GITHUB_SHA"

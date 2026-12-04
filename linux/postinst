@@ -1,26 +1,52 @@
 #!/bin/sh
 set -e
 
+# Coming from the jellyfin-cosmic package (the name before Cosmiral): the same user, renamed (same uid, so the
+# permissions given on the media folders still apply), and the same data, moved to the new folders
+migrate_from_jellyfin_cosmic() {
+    if [ -d /run/systemd/system ] && systemctl is-active --quiet jellyfin-cosmic.service 2>/dev/null; then
+        systemctl stop jellyfin-cosmic.service || true
+    fi
+    if getent passwd jellyfin-cosmic >/dev/null && ! getent passwd cosmiral >/dev/null; then
+        usermod -l cosmiral -d /var/lib/cosmiral jellyfin-cosmic
+        if getent group jellyfin-cosmic >/dev/null && ! getent group cosmiral >/dev/null; then
+            groupmod -n cosmiral jellyfin-cosmic
+        fi
+        echo "El usuario jellyfin-cosmic ahora se llama cosmiral (conserva sus permisos)"
+    fi
+    for kind in lib cache log; do
+        old="/var/$kind/jellyfin-cosmic"
+        new="/var/$kind/cosmiral"
+        if [ -d "$old" ] && [ ! -e "$new" ]; then
+            mv "$old" "$new"
+            # Any absolute path saved with the old name keeps working
+            ln -s "$new" "$old"
+            echo "Tus datos de $old ahora están en $new"
+        fi
+    done
+}
+
 if [ "$1" = "configure" ]; then
-    if ! getent passwd jellyfin-cosmic >/dev/null; then
-        adduser --system --group --home /var/lib/jellyfin-cosmic --no-create-home --shell /usr/sbin/nologin jellyfin-cosmic
+    migrate_from_jellyfin_cosmic
+    if ! getent passwd cosmiral >/dev/null; then
+        adduser --system --group --home /var/lib/cosmiral --no-create-home --shell /usr/sbin/nologin cosmiral
     fi
     # Video cards are used through these groups, when the machine has them
     for group in video render; do
         if getent group "$group" >/dev/null; then
-            adduser jellyfin-cosmic "$group" >/dev/null
+            adduser cosmiral "$group" >/dev/null
         fi
     done
-    install -d -o jellyfin-cosmic -g jellyfin-cosmic -m 750 /var/lib/jellyfin-cosmic /var/cache/jellyfin-cosmic /var/log/jellyfin-cosmic
+    install -d -o cosmiral -g cosmiral -m 750 /var/lib/cosmiral /var/cache/cosmiral /var/log/cosmiral
     # yt-dlp updates itself: YouTube changes often
-    chown -R jellyfin-cosmic:jellyfin-cosmic /opt/jellyfin-cosmic/tools
+    chown -R cosmiral:cosmiral /opt/cosmiral/tools
     # The web is served from a link to its own folder, keeping the hashed files of the previous version
-    /opt/jellyfin-cosmic/scripts/actualizar-web.sh /opt/jellyfin-cosmic/web-dist /opt/jellyfin-cosmic/web-versions /opt/jellyfin-cosmic/web
+    /opt/cosmiral/scripts/actualizar-web.sh /opt/cosmiral/web-dist /opt/cosmiral/web-versions /opt/cosmiral/web
 
     if [ -d /run/systemd/system ]; then
         systemctl daemon-reload
-        systemctl enable jellyfin-cosmic.service >/dev/null
-        systemctl restart jellyfin-cosmic.service
+        systemctl enable cosmiral.service >/dev/null
+        systemctl restart cosmiral.service
     fi
 fi
 

@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Starts an image with empty data and checks that the server and the Cosmic web answer.
+# Starts an image with empty data and checks that the server and the Cosmiral web answer.
 set -euo pipefail
 
 image="$1"
 port="${2:-18096}"
-name="cosmic-smoke-$$"
+name="cosmiral-smoke-$$"
 
 trap 'docker rm -f "$name" >/dev/null 2>&1 || true' EXIT
 docker run -d --name "$name" -p "127.0.0.1:$port:8096" "$image" >/dev/null
@@ -21,9 +21,9 @@ for _ in $(seq 1 60); do
         viejo=99999.0123456789abcdef0123.chunk.js
         docker exec "$name" sh -c "set -e
             echo viejo > /config/web/actual/$viejo
-            cp -a /opt/jellyfin-cosmic/web /tmp/web-nueva
+            cp -a /opt/cosmiral/web /tmp/web-nueva
             echo nueva > /tmp/web-nueva/version-nueva.txt
-            /opt/jellyfin-cosmic/scripts/actualizar-web.sh /tmp/web-nueva /config/web/versiones /config/web/actual"
+            /opt/cosmiral/scripts/actualizar-web.sh /tmp/web-nueva /config/web/versiones /config/web/actual"
         for f in version-nueva.txt "$viejo" index.html; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$port/web/$f")
             [ "$code" = "200" ] || { echo "Después de cambiar la web, $f respondió $code" >&2; exit 1; }

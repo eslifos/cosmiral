@@ -1,51 +1,61 @@
-# Jellyfin Cosmic
+# Cosmiral
 
-Servidor multimedia basado en [Jellyfin](https://jellyfin.org), con una interfaz rediseñada, Universos, un Inicio preparado en segundo plano, reproductor nuevo y control remoto de dispositivos.
+Servidor multimedia basado en [Jellyfin](https://jellyfin.org), con una interfaz rediseñada, Universos, un Inicio preparado en segundo plano, reproductor nuevo, notificaciones y control remoto de dispositivos. Antes se llamaba **Jellyfin Cosmic**.
 
 > Es una versión modificada y **no está afiliada al proyecto oficial de Jellyfin**. Haz una copia de tus datos antes de usarla sobre una instalación existente.
 
 Después de instalar, abre `http://localhost:8096` o `http://IP-DEL-EQUIPO:8096` y sigue el asistente.
 
+Soporte: soportecosmiral@cosmiral.com
+
 ## Docker
 
 ```sh
-docker run -d --name jellyfin-cosmic --restart unless-stopped \
+docker run -d --name cosmiral --restart unless-stopped \
   -p 8096:8096 \
-  -v jellyfin-cosmic-config:/config \
-  -v jellyfin-cosmic-cache:/cache \
+  -v cosmiral-config:/config \
+  -v cosmiral-cache:/cache \
   -v /ruta/a/tus/medios:/media:ro \
-  ghcr.io/eslifos/jellyfin-cosmic:latest
+  ghcr.io/eslifos/cosmiral:latest
 ```
 
 También puedes usar [docker-compose.yml](docker/docker-compose.yml). Funciona en equipos x86-64 y ARM64.
+
+**Si venías de Jellyfin Cosmic:** cambia la imagen a `ghcr.io/eslifos/cosmiral:latest` y conserva tus volúmenes (`jellyfin-cosmic-config` y `jellyfin-cosmic-cache`) para no perder tus datos. La imagen anterior, `ghcr.io/eslifos/jellyfin-cosmic`, sigue recibiendo las mismas versiones por ahora.
 
 ## Ubuntu y Debian
 
 Descarga el `.deb` de tu equipo desde [Versiones](https://github.com/eslifos/jellyfin-cosmic/releases) e instálalo:
 
 ```sh
-sudo apt install ./jellyfin-cosmic_VERSION_amd64.deb
+sudo apt install ./cosmiral_VERSION_amd64.deb
 ```
 
-Queda como servicio y arranca con el equipo. Dale permiso de lectura sobre tus carpetas al usuario `jellyfin-cosmic`.
+Queda como servicio y arranca con el equipo. Dale permiso de lectura sobre tus carpetas al usuario `cosmiral`.
+
+Si tenías el paquete `jellyfin-cosmic`, este lo reemplaza: el usuario `jellyfin-cosmic` pasa a llamarse `cosmiral` (conserva sus permisos) y tus datos pasan a `/var/lib/cosmiral`.
 
 ## Otras distribuciones de Linux
 
 Descarga el `.tar.gz`, instala `ffmpeg` con tu gestor de paquetes y ejecuta:
 
 ```sh
-tar -xzf jellyfin-cosmic-VERSION-linux-amd64.tar.gz
-cd jellyfin-cosmic-VERSION-linux-amd64
+tar -xzf cosmiral-VERSION-linux-amd64.tar.gz
+cd cosmiral-VERSION-linux-amd64
 ./start.sh
 ```
 
 ## Windows
 
-Descarga `jellyfin-cosmic-VERSION-windows-x64-setup.exe` desde [Versiones](https://github.com/eslifos/jellyfin-cosmic/releases) y ábrelo. Queda como servicio de Windows y arranca con el equipo. Al desinstalar se conservan tus datos en `C:\ProgramData\JellyfinCosmic`.
+Descarga `cosmiral-VERSION-windows-x64-setup.exe` desde [Versiones](https://github.com/eslifos/jellyfin-cosmic/releases) y ábrelo. Queda como servicio de Windows y arranca con el equipo. Al desinstalar se conservan tus datos en `C:\ProgramData\Cosmiral`.
+
+Si tenías Jellyfin Cosmic, el instalador lo reemplaza y mueve tus datos de `C:\ProgramData\JellyfinCosmic` a `C:\ProgramData\Cosmiral`.
 
 ## Android: celular, tableta y TV
 
-Descarga `jellyfin-cosmic-VERSION-android.apk` desde [Versiones](https://github.com/eslifos/jellyfin-cosmic/releases) e instálalo; es la misma app para el celular y para Android TV. Al abrirla, escribe la dirección de tu servidor. Su código está en [jellyfin-cosmic-tv](https://github.com/eslifos/jellyfin-cosmic-tv).
+Descarga `cosmiral-VERSION-android.apk` desde [Versiones](https://github.com/eslifos/jellyfin-cosmic/releases) e instálalo; es la misma app para el celular y para Android TV. Al abrirla, escribe la dirección de tu servidor. Su código está en [jellyfin-cosmic-tv](https://github.com/eslifos/jellyfin-cosmic-tv).
+
+La app Cosmiral es nueva (`com.cosmiral.app`): no reemplaza a la de Jellyfin Cosmic (`org.jellyfin.cosmic`). Instálala, inicia sesión y luego desinstala la anterior.
 
 ## iPhone y iPad
 
