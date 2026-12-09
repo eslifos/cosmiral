@@ -132,8 +132,12 @@ jobs:
             -p:DebugType=none \
             -p:DebugSymbols=false
       - name: Agregar herramientas
+        env:
+          VERSION: ${{ needs.prepare.outputs.version }}
         run: |
           bash packaging/scripts/fetch-tools.sh "${{ matrix.target }}" payload
+          # The version the control panel compares with the newest release
+          echo "$VERSION" > payload/server/cosmiral-version.txt
           mkdir -p payload/scripts
           cp packaging/scripts/reparar-vobsub.py payload/scripts/
           # Switches the web without breaking open pages (Linux .deb and Docker; Windows uses its .ps1)

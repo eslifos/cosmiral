@@ -1,0 +1,10 @@
+# Cosmiral asks for a new version from its control panel by writing the version number here
+[Unit]
+Description=Cosmiral: actualizaciones pedidas desde el panel de control
+
+[Path]
+PathExists=/var/lib/cosmiral/update/solicitud
+Unit=cosmiral-update.service
+
+[Install]
+WantedBy=paths.target

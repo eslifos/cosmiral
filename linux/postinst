@@ -38,6 +38,8 @@ if [ "$1" = "configure" ]; then
         fi
     done
     install -d -o cosmiral -g cosmiral -m 750 /var/lib/cosmiral /var/cache/cosmiral /var/log/cosmiral
+    # Where the control panel asks for a new version (read by cosmiral-update.service)
+    install -d -o cosmiral -g cosmiral -m 750 /var/lib/cosmiral/update
     # yt-dlp updates itself: YouTube changes often
     chown -R cosmiral:cosmiral /opt/cosmiral/tools
     # The web is served from a link to its own folder, keeping the hashed files of the previous version
@@ -46,6 +48,7 @@ if [ "$1" = "configure" ]; then
     if [ -d /run/systemd/system ]; then
         systemctl daemon-reload
         systemctl enable cosmiral.service >/dev/null
+        systemctl enable --now cosmiral-update.path >/dev/null
         systemctl restart cosmiral.service
     fi
 fi

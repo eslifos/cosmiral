@@ -1,0 +1,9 @@
+[Unit]
+Description=Cosmiral: instalar la versión pedida desde el panel de control
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/cosmiral/scripts/instalar-actualizacion.sh
+TimeoutStartSec=20min

@@ -21,6 +21,10 @@ cp -a "$web/." "$root/opt/cosmiral/web-dist/"
 install -m 755 "$here/../scripts/actualizar-web.sh" "$root/opt/cosmiral/scripts/actualizar-web.sh"
 chmod 755 "$root/opt/cosmiral/server/jellyfin"
 install -m 644 "$here/cosmiral.service" "$root/lib/systemd/system/cosmiral.service"
+# Updates asked for from the control panel: a root service installs the version the server asks for
+install -m 644 "$here/cosmiral-update.path" "$root/lib/systemd/system/cosmiral-update.path"
+install -m 644 "$here/cosmiral-update.service" "$root/lib/systemd/system/cosmiral-update.service"
+install -m 755 "$here/instalar-actualizacion.sh" "$root/opt/cosmiral/scripts/instalar-actualizacion.sh"
 install -m 644 "$here/../LICENSE" "$root/usr/share/doc/cosmiral/copyright"
 install -m 644 "$here/../NOTICE.md" "$root/usr/share/doc/cosmiral/NOTICE.md"
 for script in preinst postinst prerm postrm; do
@@ -34,7 +38,7 @@ Version: $version
 Architecture: $arch
 Maintainer: Cosmiral <soportecosmiral@cosmiral.com>
 Installed-Size: $size
-Depends: adduser, ca-certificates, ffmpeg, libfontconfig1, libfreetype6, libssl3 | libssl3t64, libicu78 | libicu76 | libicu74 | libicu72 | libicu70
+Depends: adduser, ca-certificates, curl, ffmpeg, libfontconfig1, libfreetype6, libssl3 | libssl3t64, libicu78 | libicu76 | libicu74 | libicu72 | libicu70
 Recommends: mkvtoolnix, fonts-dejavu-core
 Conflicts: jellyfin, jellyfin-server, jellyfin-cosmic
 Replaces: jellyfin-cosmic

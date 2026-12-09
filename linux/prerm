@@ -5,6 +5,7 @@ if [ -d /run/systemd/system ]; then
     systemctl stop cosmiral.service || true
     if [ "$1" = "remove" ]; then
         systemctl disable cosmiral.service >/dev/null || true
+        systemctl disable --now cosmiral-update.path >/dev/null || true
     fi
 fi
 
