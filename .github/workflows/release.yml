@@ -309,7 +309,28 @@ jobs:
           APP_SHA: ${{ needs.prepare.outputs.app_sha }}
         run: |
           (cd dist && sha256sum * > SHA256SUMS)
-          cat > notes.md <<EOF
+
+          # What changed since the previous release: the first line of every commit of the server and the web
+          # in between (their messages are written for the people who use Cosmiral). The control panel shows
+          # this list inside the app, under "## Novedades".
+          previous=$(gh release view --json body -q .body 2>/dev/null || true)
+          : > changes.md
+          for repo in server web; do
+            case $repo in server) sha=$SERVER_SHA ;; *) sha=$WEB_SHA ;; esac
+            before=$(printf '%s' "$previous" | grep -o "cosmiral-$repo/tree/[0-9a-f]*" | head -n 1 | cut -d/ -f3)
+            if [ -n "$before" ] && [ "$before" != "$sha" ]; then
+              gh api "repos/$OWNER/cosmiral-$repo/compare/$before...$sha" \
+                --jq '.commits[] | select(.parents | length == 1) | .commit.message | split("\n")[0]' \
+                | sed 's/^/- /' >> changes.md || true
+            fi
+          done
+          if [ -s changes.md ]; then
+            { echo "## Novedades"; echo; cat changes.md; echo; } > notes.md
+          else
+            : > notes.md
+          fi
+
+          cat >> notes.md <<EOF
           Cosmiral (antes Jellyfin Cosmic) es una versión modificada de Jellyfin, no afiliada al proyecto oficial.
 
           **Docker:** \`docker pull $IMAGE:$VERSION\` (la imagen anterior, \`$LEGACY_IMAGE\`, recibe las mismas versiones)
