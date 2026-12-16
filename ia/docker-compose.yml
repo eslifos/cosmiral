@@ -1,0 +1,61 @@
+# Cosmiral IA: what the DJ of Cosmiral uses to write and to speak, on your own computer.
+#
+#   docker compose up -d                    Ollama, with the model that writes the DJ (about 1.4 GB)
+#   docker compose --profile voz up -d      and also the natural voice (about 6 GB of memory, slow without a video card)
+#
+# Then, in Cosmiral: Dashboard > DJ with AI > Set up automatically. If Cosmiral runs in Docker too, join it to this
+# network once:   docker network connect cosmiral-ia <name of the Cosmiral container>
+# Piper, the voice that reads when there is no natural one, already comes with Cosmiral.
+name: cosmiral-ia
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: cosmiral-ia-ollama
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ollama:/root/.ollama
+    environment:
+      # The model stays loaded a while between talks, and only one at a time (a small computer)
+      OLLAMA_KEEP_ALIVE: "30m"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+    networks: [cosmiral-ia]
+
+  # Downloads the model the first time, then stops
+  modelo:
+    image: ollama/ollama:latest
+    container_name: cosmiral-ia-modelo
+    depends_on: [ollama]
+    environment:
+      OLLAMA_HOST: "ollama:11434"
+    entrypoint: ["sh", "-c", "sleep 5; ollama pull ${MODELO:-qwen3:1.7b}"]
+    restart: "no"
+    networks: [cosmiral-ia]
+
+  voz:
+    profiles: [voz]
+    build: ./voz
+    container_name: cosmiral-ia-voz
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8880:8880"
+    volumes:
+      - modelos:/modelos
+      - ./voces:/voces
+    environment:
+      TTS_THREADS: "${HILOS:-4}"
+      MALLOC_ARENA_MAX: "2"
+    mem_limit: 8g
+    networks:
+      cosmiral-ia:
+        aliases: [chatterbox]
+
+volumes:
+  ollama:
+  modelos:
+
+networks:
+  cosmiral-ia:
+    name: cosmiral-ia

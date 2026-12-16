@@ -61,6 +61,32 @@ La app Cosmiral es nueva (`com.cosmiral.app`): no reemplaza a la de Jellyfin Cos
 
 iOS no puede ejecutar el servidor. Conéctate a él con la app de Jellyfin o abre su dirección en Safari y usa **Compartir → Agregar a inicio**.
 
+## DJ y asistente con IA
+
+Cosmiral trae dos funciones con inteligencia artificial. Las dos se activan desde el **Panel** y son opcionales.
+
+### Asistente con IA
+
+Recomienda títulos de tu servidor a partir de lo que cada usuario le pide con sus palabras.
+
+1. Abre **Panel → Asistente con IA** y elige el proveedor: Claude, Gemini o ChatGPT.
+2. Pulsa **Crear una clave** (abre la página del proveedor), crea la clave, cópiala y pégala en el panel.
+3. Pulsa **Probar conexión** y elige qué usuarios lo pueden usar.
+
+Gemini tiene uso gratis con límites, y su clave también le sirve al DJ. Lo que se use se le paga al proveedor con tu clave.
+
+### DJ con IA
+
+Habla entre las canciones de las radios. Necesita algo que escriba lo que dice y una voz que lo lea. **Piper, la voz, ya viene con Cosmiral**, así que hay tres caminos:
+
+| Tu equipo | Qué hacer |
+| --- | --- |
+| Cualquiera, hasta un NAS | Guarda una clave de Gemini en el asistente y pulsa **Panel → DJ con IA → Configurar automáticamente**. No instalas nada. |
+| 8 GB de memoria o más | Instala [Ollama](https://ollama.com), pulsa **Configurar automáticamente** y descarga el modelo que te sugiere (1.4 GB). Nada sale a internet. |
+| Equipo potente, voz más natural | Levanta el paquete [Cosmiral IA](ia/) con Docker (Ollama y una voz natural en español) y pulsa **Configurar automáticamente**. |
+
+**Configurar automáticamente** busca Ollama, la voz natural y Piper en el mismo equipo y en Docker, guarda lo que encuentra y te deja descargar el modelo que falte. Después pulsa **Probar el DJ** y elige quién lo escucha.
+
 ## Publicar una versión
 
 ```sh

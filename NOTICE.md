@@ -15,3 +15,5 @@ Los paquetes incluyen estos programas de terceros, cada uno con su propia licenc
 - [yt-dlp](https://github.com/yt-dlp/yt-dlp) (Unlicense y componentes incluidos)
 - [Deno](https://github.com/denoland/deno) (MIT)
 - [WinSW](https://github.com/winsw/winsw) (MIT, solo en Windows)
+- [Piper](https://github.com/rhasspy/piper) (MIT), con [espeak-ng](https://github.com/espeak-ng/espeak-ng) (GPL-3.0) y [ONNX Runtime](https://github.com/microsoft/onnxruntime) (MIT): la voz del DJ
+- Voz [es_MX-claude-high](https://huggingface.co/rhasspy/piper-voices/tree/main/es/es_MX/claude/high) de Piper (Apache-2.0)
