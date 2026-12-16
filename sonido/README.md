@@ -1,0 +1,35 @@
+# Cómo suena cada canción
+
+Un contenedor que escucha la biblioteca de música y escribe `music-sound.json`, que Cosmiral lee para sus radios y mezclas. Si ese archivo no existe, Cosmiral funciona igual que antes.
+
+## Qué guarda de cada canción
+
+- **Huella de sonido.** Su lugar en un mapa de sonidos de 48 dimensiones (Discogs-EffNet). Dos canciones cercanas en el mapa suenan parecido, aunque sus etiquetas de género digan otra cosa.
+- **Estilos.** Los 3 estilos de Discogs más probables, de entre 400.
+- **Voz e idioma.** Si es cantada o instrumental y, si es cantada, en qué idioma, detectado con Whisper tiny.
+- **Ánimo.** Fiesta, calma, alegría, tristeza y agresividad.
+- **Mezcla.** Dónde termina la intro, dónde empieza el final y la rejilla de compases del final. El DJ usa esto para mezclar en el cambio de frase.
+
+## Uso en el NAS
+
+```bash
+docker build -t cosmiral-sonido .
+./correr.sh 23          # escucha durante 23 horas y luego exporta el mapa
+python3 revisar.py 30   # muestra lo que dijo de las primeras 30 canciones
+```
+
+`correr.sh` funciona así:
+- Arranca el contenedor con 3 núcleos y prioridad baja.
+- Lo pausa mientras Cosmiral o Plex convierten video.
+- Al terminar, copia `music-sound.json` a la carpeta de datos de Cosmiral.
+
+Sus rutas son las del NAS de casa:
+- La música está en `/mnt`.
+- La base de Cosmiral está en `/home/esli/cosmiral-ssd/data`.
+
+En ese NAS tarda unos 5.7 segundos por canción. El análisis retoma donde se quedó y vuelve a analizar las canciones que cambiaron.
+
+## Licencias
+
+- Los modelos de Essentia (MTG-UPF) son CC BY-NC-SA 4.0, es decir, solo para uso no comercial. Se descargan al construir la imagen y no se incluyen en este repositorio.
+- Whisper (OpenAI) es MIT.
