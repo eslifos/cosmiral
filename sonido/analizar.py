@@ -137,7 +137,11 @@ class Oido:
 
 def analizar(lista, horas=None, mostrar=False):
     db = salida()
-    hechas = {i: s for i, s in db.execute("select id, stamp from sonido where error is null")}
+    # Una canción que tumbó al programa (Essentia puede caerse sin aviso con un archivo raro) quedó marcada "en curso":
+    # se da por fallida y no se vuelve a intentar, para no caer en ella cada día
+    db.execute("update sonido set error = 'Se cayó el programa al leerla' where error = 'en curso'")
+    db.commit()
+    hechas = {i: s for i, s in db.execute("select id, stamp from sonido where error is null or error = 'Se cayó el programa al leerla'")}
     pendientes = [c for c in lista if hechas.get(c[0]) != c[2]]
     print(f"{len(lista)} canciones, {len(lista) - len(pendientes)} ya analizadas, {len(pendientes)} pendientes", flush=True)
     oido = Oido()
@@ -148,6 +152,8 @@ def analizar(lista, horas=None, mostrar=False):
             print("se acabó el tiempo de hoy", flush=True)
             break
         t = time.time()
+        db.execute("insert or replace into sonido values (?,?,?,0,null,null,'en curso')", (cid, stamp, time.strftime("%Y-%m-%dT%H:%M:%S")))
+        db.commit()
         try:
             huella, datos = oido.escuchar(ruta)
             db.execute("insert or replace into sonido values (?,?,?,?,?,?,null)",
@@ -158,8 +164,7 @@ def analizar(lista, horas=None, mostrar=False):
             if mostrar:
                 traceback.print_exc()
         tiempos.append(time.time() - t)
-        if n % 25 == 0 or mostrar:
-            db.commit()
+        db.commit()
         if mostrar:
             print(f"{tiempos[-1]:5.1f} s  {os.path.basename(ruta)[:60]}", flush=True)
         elif n % 200 == 0:
