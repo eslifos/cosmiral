@@ -173,6 +173,10 @@ jobs:
           done
           mkdir -p docker/payload/web
           tar -xzf artifacts/web.tar.gz -C docker/payload/web
+      # The runner may bring Docker Hub credentials that no longer work (Docker Hub then refuses even public images):
+      # without them, the tools download anonymously
+      - name: Sin credenciales de Docker Hub del equipo
+        run: docker logout || true
       - uses: docker/setup-qemu-action@v3
       - uses: docker/setup-buildx-action@v3
       - name: Compilar imagen de prueba
