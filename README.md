@@ -85,6 +85,20 @@ Habla entre las canciones de las radios. Necesita algo que escriba lo que dice y
 | 8 GB de memoria o más | Instala [Ollama](https://ollama.com), pulsa **Configurar automáticamente** y descarga el modelo que te sugiere (1.4 GB). Nada sale a internet. |
 | Equipo potente, voz más natural | Levanta el paquete [Cosmiral IA](ia/) con Docker (Ollama y una voz natural en español) y pulsa **Configurar automáticamente**. |
 
+### Requisitos de las IA
+
+| Pieza | Sistema operativo | Procesador y memoria | Disco | Otros |
+| --- | --- | --- | --- | --- |
+| **Asistente** (Claude, Gemini o ChatGPT) | El mismo de Cosmiral | Nada extra: piensa el proveedor | Nada extra | Internet y una clave del proveedor |
+| **DJ con Gemini** | El mismo de Cosmiral | Nada extra | Nada extra | Internet y una clave de Gemini |
+| **Piper** (voz incluida) | Windows 10 u 11 de 64 bits, Linux de 64 bits (x86-64 o ARM64, como Raspberry Pi 4 o 5 con sistema de 64 bits) o Docker | Cualquier procesador de esos; unos 200 MB de memoria mientras lee | 120 MB, ya incluidos en el paquete | Nada |
+| **Ollama** con `qwen3:1.7b` | Windows 10 22H2 u 11, macOS 14 o posterior, o Linux de 64 bits (x86-64 o ARM64) | 8 GB de memoria en el equipo (el modelo usa unos 3 GB); 4 núcleos. Con tarjeta de video NVIDIA o AMD, o un Mac con chip Apple, escribe mucho más rápido | Unos 5 GB (Ollama y el modelo) | Internet solo para descargar el modelo la primera vez |
+| **Voz natural** (paquete [Cosmiral IA](ia/)) | Linux con Docker, o Windows y macOS con Docker Desktop; procesador x86-64 | 8 GB de memoria libre y 4 núcleos o más. Sin tarjeta de video tarda de 30 segundos a 2 minutos por intervención | Unos 10 GB (programa y modelo) | Internet para descargar el modelo la primera vez |
+
+- Ollama y la voz natural pueden estar en otro equipo de tu red: Cosmiral solo necesita llegar a sus direcciones (puertos 11434 y 8880). En ese caso escribe la dirección en el panel; la búsqueda automática solo mira el mismo equipo y Docker.
+- Un NAS o una computadora con 4 GB de memoria o menos: usa Gemini y Piper.
+- Si Cosmiral corre en Docker y Ollama en el mismo equipo pero fuera de Docker, Ollama debe escuchar en la red de Docker: inicia Ollama con `OLLAMA_HOST=0.0.0.0`.
+
 **Configurar automáticamente** busca Ollama, la voz natural y Piper en el mismo equipo y en Docker, guarda lo que encuentra y te deja descargar el modelo que falte. Después pulsa **Probar el DJ** y elige quién lo escucha.
 
 ## Publicar una versión

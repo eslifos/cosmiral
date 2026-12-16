@@ -7,6 +7,19 @@ Lo que usa el DJ de Cosmiral para escribir y hablar, en tu propio equipo. Es **o
 | Ollama con `qwen3:1.7b` | Escribe lo que dice el DJ, sin internet | 1.4 GB de disco y unos 3 GB de memoria |
 | Voz natural (Chatterbox, español latino) | Una voz más humana que Piper | 6 GB de memoria; sin tarjeta de video tarda de 30 a 60 s por intervención |
 
+## Requisitos
+
+| | Solo Ollama | Ollama y voz natural |
+| --- | --- | --- |
+| Sistema | Linux con Docker, o Windows 10/11 y macOS con Docker Desktop | Igual, con procesador x86-64 |
+| Memoria | 8 GB en el equipo | 16 GB en el equipo (8 GB libres para la voz) |
+| Procesador | 4 núcleos | 4 núcleos o más; más núcleos, voz más rápida (`HILOS`) |
+| Disco | 5 GB | 15 GB |
+| Tarjeta de video | No hace falta | No hace falta (el paquete corre en el procesador) |
+| Internet | Solo la primera vez, para descargar | Solo la primera vez, para descargar |
+
+Con más núcleos, sube `HILOS` (por ejemplo `HILOS=8 docker compose --profile voz up -d`).
+
 ## Instalar
 
 Necesitas Docker. Copia esta carpeta al equipo y, dentro de ella:
