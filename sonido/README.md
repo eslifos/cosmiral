@@ -14,15 +14,23 @@ Un contenedor que escucha la biblioteca de música y escribe `music-sound.json`,
 
 ```bash
 docker build -t cosmiral-sonido .
-./correr.sh 23          # escucha durante 23 horas y luego exporta el mapa
+./vigilar.sh            # arranca correr.sh si hay canciones nuevas o cambiadas (el cron lo llama cada 10 minutos)
+./correr.sh 23          # a mano: escucha hasta 23 horas, exporta el mapa cada 3 horas y al terminar
 python3 revisar.py 30   # muestra lo que dijo de las primeras 30 canciones
 ```
+
+En el cron: `*/10 * * * * /home/esli/docker/cosmiral-sonido/vigilar.sh`. Así la música que se agrega entra sola al mapa, con el mismo esquema que el resto.
+
+Cosmiral y el análisis se hablan con dos archivos en la carpeta de datos de Cosmiral:
+- `music-sound-status.json` (lo escribe `estado.sh`): cuántas canciones hay, cuántas ya se escucharon y si está analizando, en pausa, pendiente o listo.
+- `music-sound.request`: lo deja la tarea **Escuchar cómo suena la música nueva** de Cosmiral para que empiece ya. Esa tarea arranca sola tras una búsqueda de archivos que encuentra canciones nuevas, muestra el avance y solo aparece donde existe el archivo de estado.
 
 `correr.sh` funciona así:
 - Copia la lista de canciones de Cosmiral a una base chica (`copiar-biblioteca.sh`): leer la base de Cosmiral mientras la escribe la ve dañada.
 - Arranca el contenedor con 3 núcleos y prioridad baja.
 - Lo pausa mientras Cosmiral o Plex convierten video para alguien. El ffmpeg de las tareas de fondo (intros, miniaturas) y el de la música no lo pausan.
 - Lo detiene al cumplirse las horas, aunque esté en pausa.
+- Exporta el mapa cada 3 horas mientras escucha, y escribe su avance para Cosmiral.
 - Al terminar, copia `music-sound.json` a la carpeta de datos de Cosmiral.
 
 Sus rutas son las del NAS de casa:
