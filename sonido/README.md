@@ -19,7 +19,7 @@ docker build -t cosmiral-sonido .
 python3 revisar.py 30   # muestra lo que dijo de las primeras 30 canciones
 ```
 
-En el cron: `*/10 * * * * /home/esli/docker/cosmiral-sonido/vigilar.sh`. Así la música que se agrega entra sola al mapa, con el mismo esquema que el resto.
+En el cron: `*/10 * * * * /home/esli/docker/cosmiral-sonido/vigilar.sh`. Así la música que se agrega entra sola al mapa, con el mismo esquema que el resto. Solo arranca de noche (entre las 23:00 y las 6:00, `SONIDO_DESDE`/`SONIDO_HASTA`) y siempre termina a las 7:00: de día deja al NAS sin disco y Cosmiral tarda en responder.
 
 Cosmiral y el análisis se hablan con dos archivos en la carpeta de datos de Cosmiral:
 - `music-sound-status.json` (lo escribe `estado.sh`): cuántas canciones hay, cuántas ya se escucharon y si está analizando, en pausa, pendiente o listo.
