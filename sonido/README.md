@@ -19,8 +19,10 @@ python3 revisar.py 30   # muestra lo que dijo de las primeras 30 canciones
 ```
 
 `correr.sh` funciona así:
+- Copia la lista de canciones de Cosmiral a una base chica (`copiar-biblioteca.sh`): leer la base de Cosmiral mientras la escribe la ve dañada.
 - Arranca el contenedor con 3 núcleos y prioridad baja.
-- Lo pausa mientras Cosmiral o Plex convierten video.
+- Lo pausa mientras Cosmiral o Plex convierten video para alguien. El ffmpeg de las tareas de fondo (intros, miniaturas) y el de la música no lo pausan.
+- Lo detiene al cumplirse las horas, aunque esté en pausa.
 - Al terminar, copia `music-sound.json` a la carpeta de datos de Cosmiral.
 
 Sus rutas son las del NAS de casa:
